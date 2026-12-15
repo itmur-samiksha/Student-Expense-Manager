@@ -1,180 +1,176 @@
-import { Image } from 'expo-image';
-import { SymbolView } from 'expo-symbols';
-import { Platform, Pressable, ScrollView, StyleSheet } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import React from "react";
+import { View, Text, ScrollView, StyleSheet } from "react-native";
 
-import { ExternalLink } from '@/components/external-link';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Collapsible } from '@/components/ui/collapsible';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+const tips = [
+  {
+    icon: "💰",
+    title: "Create a Monthly Budget",
+    description:
+      "Decide how much money you can spend each month. Divide it into food, travel, shopping and other expenses.",
+  },
+  {
+    icon: "📊",
+    title: "Track Every Expense",
+    description:
+      "Record even small purchases. Tracking expenses helps you understand where your money goes.",
+  },
+  {
+    icon: "🎯",
+    title: "Set Saving Goals",
+    description:
+      "Decide how much money you want to save every month and try to achieve your target.",
+  },
+  {
+    icon: "🛍️",
+    title: "Avoid Unnecessary Shopping",
+    description:
+      "Before purchasing something, ask yourself whether you really need it.",
+  },
+  {
+    icon: "🍱",
+    title: "Save on Daily Expenses",
+    description:
+      "Carry homemade food, use student discounts and plan your travel to reduce daily spending.",
+  },
+  {
+    icon: "📅",
+    title: "Review Your Spending",
+    description:
+      "Check your expenses regularly and identify areas where you can save more money.",
+  },
+];
 
-export default function TabTwoScreen() {
-  const safeAreaInsets = useSafeAreaInsets();
-  const insets = {
-    ...safeAreaInsets,
-    bottom: safeAreaInsets.bottom + BottomTabInset + Spacing.three,
-  };
-  const theme = useTheme();
-
-  const contentPlatformStyle = Platform.select({
-    android: {
-      paddingTop: insets.top,
-      paddingLeft: insets.left,
-      paddingRight: insets.right,
-      paddingBottom: insets.bottom,
-    },
-    web: {
-      paddingTop: Spacing.six,
-      paddingBottom: Spacing.four,
-    },
-  });
-
+export default function ExploreScreen() {
   return (
-    <ScrollView
-      style={[styles.scrollView, { backgroundColor: theme.background }]}
-      contentInset={insets}
-      contentContainerStyle={[styles.contentContainer, contentPlatformStyle]}>
-      <ThemedView style={styles.container}>
-        <ThemedView style={styles.titleContainer}>
-          <ThemedText type="subtitle">Explore</ThemedText>
-          <ThemedText style={styles.centerText} themeColor="textSecondary">
-            This starter app includes example{'\n'}code to help you get started.
-          </ThemedText>
+    <ScrollView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.heading}>Financial Guide 📚</Text>
+        <Text style={styles.subtitle}>
+          Learn smart ways to manage your money as a student.
+        </Text>
+      </View>
 
-          <ExternalLink href="https://docs.expo.dev" asChild>
-            <Pressable style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundElement" style={styles.linkButton}>
-                <ThemedText type="link">Expo documentation</ThemedText>
-                <SymbolView
-                  tintColor={theme.text}
-                  name={{ ios: 'arrow.up.right.square', android: 'link', web: 'link' }}
-                  size={12}
-                />
-              </ThemedView>
-            </Pressable>
-          </ExternalLink>
-        </ThemedView>
+      <View style={styles.highlight}>
+        <Text style={styles.highlightTitle}>Smart Spending Starts Here!</Text>
+        <Text style={styles.highlightText}>
+          Small savings today can help you achieve bigger financial goals
+          tomorrow.
+        </Text>
+      </View>
 
-        <ThemedView style={styles.sectionsWrapper}>
-          <Collapsible title="File-based routing">
-            <ThemedText type="small">
-              This app has two screens: <ThemedText type="code">src/app/index.tsx</ThemedText> and{' '}
-              <ThemedText type="code">src/app/explore.tsx</ThemedText>
-            </ThemedText>
-            <ThemedText type="small">
-              The layout file in <ThemedText type="code">src/app/_layout.tsx</ThemedText> sets up
-              the tab navigator.
-            </ThemedText>
-            <ExternalLink href="https://docs.expo.dev/router/introduction">
-              <ThemedText type="linkPrimary">Learn more</ThemedText>
-            </ExternalLink>
-          </Collapsible>
+      <Text style={styles.sectionTitle}>Money Management Tips</Text>
 
-          <Collapsible title="Android, iOS, and web support">
-            <ThemedView type="backgroundElement" style={styles.collapsibleContent}>
-              <ThemedText type="small">
-                You can open this project on Android, iOS, and the web. To open the web version,
-                press <ThemedText type="smallBold">w</ThemedText> in the terminal running this
-                project.
-              </ThemedText>
-              <Image
-                source={require('@/assets/images/tutorial-web.png')}
-                style={styles.imageTutorial}
-              />
-            </ThemedView>
-          </Collapsible>
+      {tips.map((tip, index) => (
+        <View style={styles.card} key={index}>
+          <Text style={styles.icon}>{tip.icon}</Text>
+          <View style={styles.cardContent}>
+            <Text style={styles.cardTitle}>{tip.title}</Text>
+            <Text style={styles.cardDescription}>{tip.description}</Text>
+          </View>
+        </View>
+      ))}
 
-          <Collapsible title="Images">
-            <ThemedText type="small">
-              For static images, you can use the <ThemedText type="code">@2x</ThemedText> and{' '}
-              <ThemedText type="code">@3x</ThemedText> suffixes to provide files for different
-              screen densities.
-            </ThemedText>
-            <Image source={require('@/assets/images/react-logo.png')} style={styles.imageReact} />
-            <ExternalLink href="https://reactnative.dev/docs/images">
-              <ThemedText type="linkPrimary">Learn more</ThemedText>
-            </ExternalLink>
-          </Collapsible>
-
-          <Collapsible title="Light and dark mode components">
-            <ThemedText type="small">
-              This template has light and dark mode support. The{' '}
-              <ThemedText type="code">useColorScheme()</ThemedText> hook lets you inspect what the
-              user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-            </ThemedText>
-            <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-              <ThemedText type="linkPrimary">Learn more</ThemedText>
-            </ExternalLink>
-          </Collapsible>
-
-          <Collapsible title="Animations">
-            <ThemedText type="small">
-              This template includes an example of an animated component. The{' '}
-              <ThemedText type="code">src/components/ui/collapsible.tsx</ThemedText> component uses
-              the powerful <ThemedText type="code">react-native-reanimated</ThemedText> library to
-              animate opening this hint.
-            </ThemedText>
-          </Collapsible>
-        </ThemedView>
-        {Platform.OS === 'web' && <WebBadge />}
-      </ThemedView>
+      <View style={styles.footer}>
+        <Text style={styles.footerTitle}>
+          Be Smart. Spend Wisely. Save More!
+        </Text>
+        <Text style={styles.footerText}>
+          Student Expense Manager helps you build better financial habits.
+        </Text>
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  scrollView: {
+  container: {
+    flex: 1,
+    backgroundColor: "#F5F3FA",
+  },
+  header: {
+    padding: 25,
+    paddingTop: 35,
+  },
+  heading: {
+    fontSize: 27,
+    fontWeight: "bold",
+    color: "#6C4AB6",
+  },
+  subtitle: {
+    fontSize: 14,
+    color: "#777",
+    marginTop: 8,
+    lineHeight: 21,
+  },
+  highlight: {
+    backgroundColor: "#6C4AB6",
+    marginHorizontal: 20,
+    padding: 22,
+    borderRadius: 16,
+  },
+  highlightTitle: {
+    color: "#FFFFFF",
+    fontSize: 19,
+    fontWeight: "bold",
+  },
+  highlightText: {
+    color: "#F0EAFE",
+    fontSize: 14,
+    marginTop: 10,
+    lineHeight: 21,
+  },
+  sectionTitle: {
+    fontSize: 19,
+    fontWeight: "bold",
+    color: "#333",
+    marginHorizontal: 20,
+    marginTop: 25,
+    marginBottom: 10,
+  },
+  card: {
+    backgroundColor: "#FFFFFF",
+    marginHorizontal: 20,
+    marginVertical: 7,
+    padding: 16,
+    borderRadius: 14,
+    flexDirection: "row",
+    alignItems: "flex-start",
+  },
+  icon: {
+    fontSize: 29,
+    marginRight: 14,
+  },
+  cardContent: {
     flex: 1,
   },
-  contentContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#6C4AB6",
   },
-  container: {
-    maxWidth: MaxContentWidth,
-    flexGrow: 1,
+  cardDescription: {
+    fontSize: 13,
+    color: "#666",
+    marginTop: 6,
+    lineHeight: 20,
   },
-  titleContainer: {
-    gap: Spacing.three,
-    alignItems: 'center',
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.six,
+  footer: {
+    margin: 20,
+    padding: 20,
+    backgroundColor: "#EAE3F8",
+    borderRadius: 14,
+    alignItems: "center",
   },
-  centerText: {
-    textAlign: 'center',
+  footerTitle: {
+    color: "#6C4AB6",
+    fontSize: 16,
+    fontWeight: "bold",
+    textAlign: "center",
   },
-  pressed: {
-    opacity: 0.7,
-  },
-  linkButton: {
-    flexDirection: 'row',
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.two,
-    borderRadius: Spacing.five,
-    justifyContent: 'center',
-    gap: Spacing.one,
-    alignItems: 'center',
-  },
-  sectionsWrapper: {
-    gap: Spacing.five,
-    paddingHorizontal: Spacing.four,
-    paddingTop: Spacing.three,
-  },
-  collapsibleContent: {
-    alignItems: 'center',
-  },
-  imageTutorial: {
-    width: '100%',
-    aspectRatio: 296 / 171,
-    borderRadius: Spacing.three,
-    marginTop: Spacing.two,
-  },
-  imageReact: {
-    width: 100,
-    height: 100,
-    alignSelf: 'center',
+  footerText: {
+    color: "#666",
+    textAlign: "center",
+    fontSize: 13,
+    marginTop: 8,
   },
 });
